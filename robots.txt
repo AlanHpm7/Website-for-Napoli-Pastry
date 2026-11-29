@@ -1,0 +1,6 @@
+# PREVIEW: blocks search engines. On launch day replace this file with:
+#   User-agent: *
+#   Allow: /
+#   Sitemap: https://YOUR-DOMAIN/sitemap.xml
+User-agent: *
+Disallow: /

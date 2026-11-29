@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Option E: night star">
+  <!-- Option E: charcoal tile (matches the storefront trim), gold star outline, pistachio baklava diamond at the heart -->
+  <rect width="512" height="512" rx="114" fill="#2F343A"/>
+  <g transform="translate(256 256)" fill="none" stroke="#D4A85A" stroke-width="8" stroke-linejoin="round">
+    <rect x="-130" y="-130" width="260" height="260"/>
+    <rect x="-130" y="-130" width="260" height="260" transform="rotate(45)"/>
+  </g>
+  <path d="M256 160 L352 256 L256 352 L160 256 Z" fill="#9CC17C"/>
+  <path d="M256 196 L316 256 L256 316 L196 256 Z" fill="none" stroke="#FBF8F1" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="256" cy="256" r="16" fill="#FBF8F1"/>
+</svg>

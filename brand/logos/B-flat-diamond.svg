@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Option B: flat diamond">
+  <!-- Option B (first version): baklava seen from straight above, as a flat diamond -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B3D195"/>
+      <stop offset="1" stop-color="#8DB26C"/>
+    </linearGradient>
+    <linearGradient id="pastry" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFBF2"/>
+      <stop offset="1" stop-color="#F3E6CB"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="114" fill="url(#tile)"/>
+  <path d="M256 112 L404 256 L256 400 L108 256 Z" fill="url(#pastry)" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M256 160 L355 256 L256 352 L157 256 Z" fill="none" stroke="#D4A85A" stroke-width="10" stroke-linejoin="round"/>
+  <ellipse cx="256" cy="256" rx="30" ry="20" fill="#5E7F3A" transform="rotate(-35 256 256)"/>
+  <ellipse cx="249" cy="251" rx="11" ry="6" fill="#86A95E" transform="rotate(-35 249 251)"/>
+</svg>

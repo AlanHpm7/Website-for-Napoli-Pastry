@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Option A, charcoal tile">
+  <!-- App-icon style mark: one piece of baklava (golden top, visible filo layers, pistachio on top) on a pistachio tile -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A4047"/>
+      <stop offset="1" stop-color="#262A2F"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EFC16E"/>
+      <stop offset="1" stop-color="#D49641"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="114" fill="url(#tile)"/>
+
+  <!-- soft shadow -->
+  <path d="M120 306 L256 382 L392 306 L392 318 L256 396 L120 318 Z" fill="#000000" opacity=".18"/>
+
+  <!-- side faces with filo layers -->
+  <path d="M106 220 L256 304 L256 376 L106 292 Z" fill="#FBEBC8"/>
+  <path d="M256 304 L406 220 L406 292 L256 376 Z" fill="#F0D39C"/>
+  <g fill="none" stroke="#D9A456" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M110 240 L256 322 L402 240"/>
+    <path d="M110 258 L256 340 L402 258"/>
+    <path d="M110 276 L256 358 L402 276"/>
+  </g>
+
+  <!-- golden top -->
+  <path d="M256 136 L406 220 L256 304 L106 220 Z" fill="url(#top)" stroke="#F7D48E" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- pistachio crumble -->
+  <g>
+    <circle cx="256" cy="220" r="15" fill="#4F6B2F"/>
+    <circle cx="232" cy="212" r="11" fill="#6E9142"/>
+    <circle cx="280" cy="212" r="11" fill="#6E9142"/>
+    <circle cx="240" cy="232" r="10" fill="#5E7F3A"/>
+    <circle cx="273" cy="233" r="10" fill="#5E7F3A"/>
+    <circle cx="256" cy="198" r="9" fill="#86A95E"/>
+    <circle cx="214" cy="223" r="7" fill="#86A95E"/>
+    <circle cx="298" cy="223" r="7" fill="#86A95E"/>
+    <circle cx="256" cy="244" r="7" fill="#6E9142"/>
+  </g>
+</svg>

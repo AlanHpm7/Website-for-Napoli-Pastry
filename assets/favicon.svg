@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Simplified mark for tiny sizes (browser tab) -->
+  <rect width="512" height="512" rx="114" fill="#9CC17C"/>
+  <path d="M96 214 L256 304 L256 388 L96 298 Z" fill="#FBEBC8"/>
+  <path d="M256 304 L416 214 L416 298 L256 388 Z" fill="#F0D39C"/>
+  <path d="M256 124 L416 214 L256 304 L96 214 Z" fill="#E2A955"/>
+  <circle cx="256" cy="214" r="34" fill="#4F6B2F"/>
+</svg>

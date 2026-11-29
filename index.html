@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Napoli Cake &amp; Baklava | Persian Sweets &amp; European Pastry in Cambridge, ON</title>
+  <meta name="description" content="Napoli Cake & Baklava in Cambridge, Ontario: Persian baklava, bamieh, cream pastries, dry sweets, croissants, cakes and coffee. Fresh every day.">
+  <meta name="theme-color" content="#FBF8F1">
+  <!-- PREVIEW ONLY: keeps Google from listing the site. Delete this line on launch day (and in robots.txt). -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Social share preview (Instagram, WhatsApp, Facebook) -->
+  <meta property="og:title" content="Napoli Cake & Baklava">
+  <meta property="og:description" content="Persian sweets and European pastry in Cambridge, Ontario. Open daily.">
+  <meta property="og:type" content="website">
+  <!-- After deploying, add: <meta property="og:image" content="https://YOUR-DOMAIN/assets/og-image.jpg"> -->
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Vazirmatn:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+
+  <!-- Tells Google this is a pastry and sweets shop (helps local search) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FoodEstablishment",
+    "name": "Napoli Cake & Baklava",
+    "servesCuisine": ["Persian", "Middle Eastern", "European pastry"],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "250 King Street West",
+      "addressLocality": "Cambridge",
+      "addressRegion": "ON",
+      "addressCountry": "CA"
+    },
+    "openingHours": "Mo-Su 09:00-20:00",
+    "priceRange": "$$"
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Napoli home">
+        <img src="assets/logo-mark.svg" alt="" width="42" height="42">
+        <span class="brand-text">
+          <span class="brand-name">Napoli</span>
+          <span class="brand-sub">Cake · Baklava</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <nav class="nav" aria-label="Main">
+        <a href="#menu">Menu</a>
+        <a href="#cakes">Custom cakes</a>
+        <a href="#about">About</a>
+        <a href="#visit" class="btn btn-small">Visit us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero pattern">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="fa" lang="fa">خوش آمدید</span> · Welcome</p>
+          <h1>Persian sweets and European pastry, under one roof.</h1>
+          <p class="lead">Rosewater baklava, saffron bamieh, cream pastries and buttery croissants, fresh every day in Cambridge. Take a box home or stay for a coffee.</p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn">See the menu</a>
+            <a href="#visit" class="btn btn-ghost">Hours &amp; location</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="arch">
+            <img src="assets/logo-badge.svg" alt="">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRIP (from the shop-window lettering) -->
+    <div class="strip" aria-label="Open daily, 9 AM to 8 PM. Fresh baklava, cakes and pastries. Specialty cakes to order.">
+      <div class="strip-track" aria-hidden="true">
+        <span>Open daily, 9 to 8</span><i></i>
+        <span>Fresh baklava, cakes &amp; pastries</span><i></i>
+        <span>Specialty cakes to order</span><i></i>
+        <span class="fa" lang="fa">شیرینی تازه</span><i></i>
+      </div>
+    </div>
+
+    <!-- MENU -->
+    <section id="menu" class="section">
+      <div class="container">
+        <header class="section-head">
+          <img src="assets/star.svg" alt="" class="ornament">
+          <h2>Every sweet has a story.</h2>
+          <p class="lead">From the sweet shops of Tehran to the cafés of Vienna. Tap any one to hear where it comes from.</p>
+        </header>
+
+        <nav class="chips" aria-label="Menu categories">
+          <a href="#syrup">Syrup sweets</a>
+          <a href="#fresh">Cream pastries</a>
+          <a href="#dry">Dry sweets</a>
+          <a href="#european">European</a>
+          <a href="#cake-menu">Cakes</a>
+          <a href="#drinks">Coffee</a>
+        </nav>
+
+        <!-- Built from js/menu-data.js. Edit items, prices and stories there. -->
+        <div id="menu-root"></div>
+        <p class="allergy-note">Our sweets come from kitchens that handle nuts, wheat, milk and eggs. Ask us about any allergy.</p>
+      </div>
+    </section>
+
+    <!-- CUSTOM CAKES -->
+    <section id="cakes" class="section section-tint pattern">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Celebrations</p>
+          <h2>Specialty cakes &amp; sweet trays</h2>
+          <p class="lead">Birthdays, weddings, Nowruz, Yalda, Eid and office parties. Order a custom cake or a mixed tray of baklava and dry sweets a few days ahead and we'll have it ready.</p>
+          <div class="hero-actions">
+            <a href="tel:+10000000000" class="btn">Call to order</a>
+            <a href="https://instagram.com/" class="btn btn-ghost" target="_blank" rel="noopener">Message on Instagram</a>
+          </div>
+        </div>
+        <ul class="steps">
+          <li><b>1</b><div><h3>Tell us the occasion</h3><p>Size, flavour, date and any message on top.</p></div></li>
+          <li><b>2</b><div><h3>We confirm the details</h3><p>Price and pickup time, usually the same day.</p></div></li>
+          <li><b>3</b><div><h3>Pick it up fresh</h3><p>Boxed and ready on the day.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container split story">
+        <div class="story-photo">
+          <img src="images/menu/story.jpg" alt="A brass samovar and teapot beside bowls of dried fruit and nuts" loading="lazy">
+        </div>
+        <div>
+          <img src="assets/star.svg" alt="" class="ornament ornament-left">
+          <p class="eyebrow">Our story</p>
+          <h2>Where the Persian sweet shop meets the European pastry case</h2>
+          <p class="lead">In Iran, a box of sweets from the <i>qanadi</i> comes to every visit, every celebration and every Nowruz table. We wanted to bring that tradition to Cambridge, next to the croissants and cakes our neighbours love.</p>
+          <p class="muted">TODO: add two or three sentences from the owner. Why did the owner open the shop, and what makes these sweets special to him?</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISIT -->
+    <section id="visit" class="section section-tint pattern">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Visit</p>
+          <h2>Come say hello</h2>
+          <dl class="info">
+            <dt>Address</dt><dd>250 King Street West<br>Cambridge, Ontario</dd>
+            <dt>Phone</dt><dd><a href="tel:+10000000000">TODO</a></dd>
+            <dt>Hours</dt><dd>Open daily<br>9 AM to 8 PM</dd>
+          </dl>
+          <a href="https://www.google.com/maps/search/?api=1&query=250+King+Street+West+Cambridge+Ontario" class="btn" target="_blank" rel="noopener">Get directions</a>
+        </div>
+        <div class="map">
+          <iframe
+            title="Map to Napoli Cake & Baklava"
+            src="https://maps.google.com/maps?q=250%20King%20Street%20West%2C%20Cambridge%2C%20Ontario&z=15&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="assets/logo-mark.svg" alt="" width="32" height="32">
+        <span class="brand-name">Napoli</span>
+      </div>
+      <nav class="socials" aria-label="Social">
+        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=250+King+Street+West+Cambridge+Ontario" target="_blank" rel="noopener">Google</a>
+      </nav>
+      <p class="muted small">© <span id="year"></span> Napoli Cake &amp; Baklava · Cambridge, Ontario</p>
+    </div>
+  </footer>
+
+  <!-- Story sheet (opens when a menu item is tapped) -->
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-inner">
+      <button class="sheet-close" aria-label="Close" data-close>&times;</button>
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="sheet-photo" id="sheet-photo"></div>
+      <div class="sheet-body">
+        <span class="sheet-native" id="sheet-native"></span>
+        <h3 id="sheet-title"></h3>
+        <p class="sheet-tagline" id="sheet-tagline"></p>
+        <p class="sheet-story" id="sheet-story"></p>
+        <div class="sheet-block" id="sheet-ingredients-block">
+          <h5>Ingredients</h5>
+          <ul class="pills" id="sheet-ingredients"></ul>
+        </div>
+        <p class="sheet-contains" id="sheet-contains"></p>
+        <div class="sheet-foot"><span class="price" id="sheet-price"></span></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/menu-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

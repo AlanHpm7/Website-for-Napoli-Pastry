@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Option C: Persian arch">
+  <!-- Option C: the baklava piece framed by a pointed Persian arch, like a sweet in a shop window -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B3D195"/>
+      <stop offset="1" stop-color="#8DB26C"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EFC16E"/>
+      <stop offset="1" stop-color="#D49641"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="114" fill="url(#tile)"/>
+
+  <path d="M126 430 V250 C126 170 190 118 256 76 C322 118 386 170 386 250 V430 Z" fill="#FBF4E4"/>
+  <path d="M148 430 V254 C148 186 202 142 256 106 C310 142 364 186 364 254 V430" fill="none" stroke="#D4A85A" stroke-width="5"/>
+
+  <g transform="translate(256 170)">
+    <rect x="-13" y="-13" width="26" height="26" fill="#D4A85A"/>
+    <rect x="-13" y="-13" width="26" height="26" fill="#D4A85A" transform="rotate(45)"/>
+  </g>
+
+  <g transform="translate(256 318) scale(0.6) translate(-256 -260)">
+    <path d="M106 220 L256 304 L256 376 L106 292 Z" fill="#FBEBC8"/>
+    <path d="M256 304 L406 220 L406 292 L256 376 Z" fill="#F0D39C"/>
+    <g fill="none" stroke="#D9A456" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M110 240 L256 322 L402 240"/>
+      <path d="M110 258 L256 340 L402 258"/>
+      <path d="M110 276 L256 358 L402 276"/>
+    </g>
+    <path d="M256 136 L406 220 L256 304 L106 220 Z" fill="url(#top)" stroke="#F7D48E" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="256" cy="220" r="15" fill="#4F6B2F"/>
+    <circle cx="232" cy="212" r="11" fill="#6E9142"/>
+    <circle cx="280" cy="212" r="11" fill="#6E9142"/>
+    <circle cx="240" cy="232" r="10" fill="#5E7F3A"/>
+    <circle cx="273" cy="233" r="10" fill="#5E7F3A"/>
+    <circle cx="256" cy="198" r="9" fill="#86A95E"/>
+  </g>
+</svg>

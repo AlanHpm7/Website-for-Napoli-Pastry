@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Napoli Brand Direction</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Vazirmatn:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FBF8F1; --paper: #fff; --charcoal: #2F343A; --muted: #6B7178; --line: #E9E3D6;
+    --pistachio: #9CC17C; --pistachio-soft: #EEF4E6; --pistachio-deep: #4F6B2F; --honey: #D4A85A; --burgundy: #7A1F2B;
+    --serif: 'Cormorant Garamond', Georgia, serif; --sans: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); color: var(--charcoal); background: var(--cream); line-height: 1.6; font-size: 17px; -webkit-font-smoothing: antialiased; }
+  .wrap { width: min(1040px, 100% - 32px); margin: 0 auto; }
+  section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; margin: 0 0 .4em; }
+  h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); }
+  h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+  h3 { font-size: 1.6rem; }
+  p { margin: 0 0 1em; }
+  .eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--pistachio-deep); margin-bottom: .8em; }
+  .lead { font-size: 1.2rem; color: #4A5057; max-width: 720px; }
+  .muted { color: var(--muted); }
+  .fa { font-family: 'Vazirmatn', sans-serif; direction: rtl; unicode-bidi: isolate; color: var(--honey); }
+  .insight { background: var(--paper); border-radius: 20px; padding: 22px 26px; box-shadow: 0 1px 2px rgba(47,52,58,.05), 0 8px 24px rgba(47,52,58,.05); margin: 24px 0; }
+  .insight b { color: var(--pistachio-deep); }
+  .grid { display: grid; gap: 20px; }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .g5 { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+
+  /* cover */
+  .cover { padding: 100px 0 80px; position: relative; isolation: isolate; }
+  .cover::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url('../assets/pattern.svg') center / 64px; opacity: .14;
+    -webkit-mask-image: linear-gradient(#000, transparent 90%); mask-image: linear-gradient(#000, transparent 90%); }
+  .cover img { width: 120px; margin-bottom: 28px; border-radius: 26px; box-shadow: 0 20px 40px rgba(47,52,58,.15); }
+
+  /* swatches */
+  .swatch { background: var(--paper); border-radius: 20px; overflow: hidden; box-shadow: 0 1px 2px rgba(47,52,58,.05), 0 8px 24px rgba(47,52,58,.05); }
+  .swatch .chip { height: 110px; }
+  .swatch div:last-child { padding: 16px 18px 20px; }
+  .swatch h4 { margin: 0; font-size: 1rem; }
+  .swatch code { font-size: .8rem; color: var(--muted); }
+  .swatch p { font-size: .9rem; color: var(--muted); margin: .5em 0 0; }
+
+  /* type */
+  .type { background: var(--paper); border-radius: 20px; padding: 24px; }
+  .type .sample { font-size: 2.4rem; line-height: 1.1; margin: 8px 0 12px; }
+
+  /* logo options */
+  .option { background: var(--paper); border-radius: 24px; padding: 28px; box-shadow: 0 1px 2px rgba(47,52,58,.05), 0 8px 24px rgba(47,52,58,.05); margin-bottom: 28px; }
+  .option-top { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: start; }
+  .option-top > img { width: 220px; height: 220px; }
+  .option .letter { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--charcoal); color: #fff; font-weight: 600; font-size: .9rem; margin-right: 10px; vertical-align: middle; }
+  .option.pick { box-shadow: 0 0 0 2px var(--pistachio-deep), 0 8px 24px rgba(47,52,58,.08); }
+  .badge-pick { display: inline-block; font-size: .75rem; font-weight: 600; padding: .3em .9em; border-radius: 999px; background: var(--pistachio-deep); color: #fff; margin-left: 8px; vertical-align: middle; }
+  .proscons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; font-size: .95rem; }
+  .proscons ul { margin: 6px 0 0; padding-left: 18px; }
+  .proscons h5 { margin: 0; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
+  .good h5 { color: var(--pistachio-deep); } .bad h5 { color: var(--burgundy); }
+  .tests { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--line); }
+  .test { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: .72rem; color: var(--muted); }
+  .test .ig { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #D62976; }
+  .test .ig img { width: 100%; height: 100%; transform: scale(1.12); }
+  .test .tab { width: 32px; height: 32px; }
+  .test .tiny { width: 16px; height: 16px; }
+  .test .dark { background: #111; padding: 10px; border-radius: 12px; }
+  .test .dark img { width: 52px; height: 52px; display: block; }
+  .test .lockup { display: flex; align-items: center; gap: 12px; background: var(--cream); padding: 10px 16px 10px 10px; border-radius: 14px; }
+  .test .lockup img { width: 44px; height: 44px; }
+  .test .lockup b { font-family: var(--serif); font-size: 1.6rem; letter-spacing: .08em; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--paper); border-radius: 20px; overflow: hidden; font-size: .95rem; }
+  th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; background: #FDFBF6; }
+  td:first-child { font-weight: 600; }
+  .dots { color: var(--honey); letter-spacing: 2px; white-space: nowrap; }
+
+  .before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .ba { background: var(--paper); border-radius: 20px; padding: 24px; text-align: center; }
+  .ba img { width: 200px; height: 200px; margin: 0 auto 12px; display: block; }
+  .ba ul { text-align: left; font-size: .95rem; color: var(--muted); }
+
+  .decision { display: flex; gap: 16px; align-items: flex-start; background: var(--paper); border-radius: 18px; padding: 18px 20px; }
+  .decision b.n { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--pistachio); color: #fff; display: grid; place-items: center; font-size: .85rem; }
+  .decision p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .decision h4 { margin: 0 0 2px; font-size: 1rem; }
+
+  footer { padding: 40px 0 60px; color: var(--muted); font-size: .85rem; }
+  @media (max-width: 720px) {
+    .option-top { grid-template-columns: 1fr; }
+    .option-top > img { width: 160px; height: 160px; }
+    .proscons, .before-after { grid-template-columns: 1fr; }
+    table { font-size: .82rem; } th, td { padding: 10px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<header class="cover">
+  <div class="wrap">
+    <img src="logos/A-baklava-piece.svg" alt="">
+    <p class="eyebrow">Brand &amp; website direction</p>
+    <h1>Napoli Cake &amp; Baklava</h1>
+    <p class="lead">How the logo, colours and website were designed, why each choice was made, and the few decisions we need from you.</p>
+  </div>
+</header>
+
+<!-- BIG IDEA -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The big idea</p>
+    <h2>Persian soul, European polish.</h2>
+    <p class="lead">The shop sells two traditions side by side: the Persian <i>qanadi</i> (sweet shop) and the European pastry case. The brand should feel like both at once.</p>
+    <div class="grid g2">
+      <div class="insight"><b>Insight 1: most people in Cambridge don't know bamieh or nan-e berenji yet.</b><br>So the website does more than list items. It tells the story behind each sweet in one or two sentences. That turns "what is this?" into "I want to try that". People share authentic stories with real heritage on social media much more than they share a price list.</div>
+      <div class="insight"><b>Insight 2: the food is the star, not the design.</b><br>The layout follows the Apple approach: lots of calm space, soft rounded cards and very few colours. Photos of the sweets will do the selling. The soul comes from small details of Persian craft: the eight-point star, the arch, and Persian script next to the English.</div>
+    </div>
+  </div>
+</section>
+
+<!-- OLD LOGO -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Starting point</p>
+    <h2>What we kept from the current sign, and what we fixed</h2>
+    <div class="before-after">
+      <div class="ba">
+        <p class="eyebrow">Kept</p>
+        <ul>
+          <li>The name <b>Napoli</b> and the words <b>Cake · Baklava</b></li>
+          <li>The round badge shape, so the new logo still matches the sign people already know</li>
+          <li>Baklava as the hero of the logo</li>
+          <li>The dark charcoal of the building's trim and the burgundy of the awning</li>
+        </ul>
+      </div>
+      <div class="ba">
+        <p class="eyebrow">Fixed</p>
+        <ul>
+          <li><b>"Pastry &amp; Bakery" curved unevenly</b> around the circle. It now sits on a true arc and reads evenly.</li>
+          <li><b>"Bakery" became "Sweets".</b> The shop sells pastries rather than baking them, so the badge now reads "Pastry &amp; Sweets". If the shop starts baking later, it can switch back.</li>
+          <li><b>Too much detail.</b> A cake, baklava and text in one small circle turns into a blur at Instagram size. The new mark has one clear object.</li>
+          <li><b>Low resolution.</b> The new logos are vector (SVG) files, sharp at any size from a phone icon to a storefront sign.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLOURS -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Colour</p>
+    <h2>Every colour comes from the food or the building</h2>
+    <p class="lead">No colour was picked at random. Each one is something you can already see in the shop.</p>
+    <div class="grid g5">
+      <div class="swatch"><div class="chip" style="background:#9CC17C"></div><div><h4>Pistachio</h4><code>#9CC17C</code><p>The signature nut of Persian sweets. The main brand colour.</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#FBF8F1;box-shadow:inset 0 -1px 0 #E9E3D6"></div><div><h4>Cream</h4><code>#FBF8F1</code><p>Filo, fresh cream, pastry boxes. Warmer and more appetizing than pure white.</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#2F343A"></div><div><h4>Charcoal</h4><code>#2F343A</code><p>Matches the dark trim on the storefront, so the website and the building feel like one brand.</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#D4A85A"></div><div><h4>Honey gold</h4><code>#D4A85A</code><p>Syrup, saffron and a golden baked top. Used for small accents only.</p></div></div>
+      <div class="swatch"><div class="chip" style="background:#7A1F2B"></div><div><h4>Awning burgundy</h4><code>#7A1F2B</code><p>From the awning over the door. Kept in reserve for boxes, ribbons or seasonal posts.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPE -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Typography</p>
+    <h2>Three typefaces, three jobs</h2>
+    <div class="grid g3">
+      <div class="type"><p class="eyebrow">Headlines</p><div class="sample" style="font-family:var(--serif);font-weight:600">Cormorant Garamond</div><p class="muted">A classic European serif, close to the lettering on the current sign. It brings the old-world pastry shop feeling.</p></div>
+      <div class="type"><p class="eyebrow">Everyday text</p><div class="sample" style="font-family:var(--sans);font-weight:500;font-size:2rem">Inter</div><p class="muted">Clean and modern, very close to the system font on iPhones. It keeps prices and details easy to read.</p></div>
+      <div class="type"><p class="eyebrow">Persian names</p><div class="sample fa" style="font-weight:600">شیرینی خشک</div><p class="muted">Vazirmatn, a modern Persian typeface. Writing the real Persian names next to the English shows the heritage is real, not decoration.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO OPTIONS -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Logo options</p>
+    <h2>Seven directions, tested where they'll actually live</h2>
+    <p class="lead">A logo has to work in many places: on the sign, as an Instagram profile picture (which crops it into a circle), as a tiny browser-tab icon, and on dark backgrounds. Each option below is shown in all of them.</p>
+
+    <!-- A -->
+    <div class="option pick">
+      <div class="option-top">
+        <img src="logos/A-baklava-piece.svg" alt="Option A">
+        <div>
+          <h3><span class="letter">A</span>The baklava piece <span class="badge-pick">Recommended</span></h3>
+          <p>One real piece of baklava, shown at an angle so you see the golden top, the filo layers on the side and the crushed pistachio. It sits on a pistachio-green tile with rounded corners, like an iPhone app icon.</p>
+          <div class="proscons">
+            <div class="good"><h5>Strengths</h5><ul><li>You instantly see it's baklava</li><li>Shows the craft (the layers)</li><li>Friendly, modern, very "app"</li></ul></div>
+            <div class="bad"><h5>Weaknesses</h5><ul><li>The layer lines disappear at tiny sizes (a simpler version handles that)</li><li>Says "baklava" more than "cake"</li></ul></div>
+          </div>
+        </div>
+      </div>
+      <div class="tests">
+        <div class="test"><div class="ig"><img src="logos/A-baklava-piece.svg" alt=""></div>Instagram</div>
+        <div class="test"><img class="tab" src="logos/A-baklava-piece.svg" alt="">Tab 32px</div>
+        <div class="test"><img class="tiny" src="logos/A-baklava-piece.svg" alt="">16px</div>
+        <div class="test"><div class="dark"><img src="logos/A-baklava-piece.svg" alt=""></div>Dark</div>
+        <div class="test"><div class="lockup"><img src="logos/A-baklava-piece.svg" alt=""><b>NAPOLI</b></div>With name</div>
+        <div class="test"><img src="logos/A-baklava-piece-badge.svg" alt="" style="width:90px">Sign badge</div>
+      </div>
+    </div>
+
+    <!-- B -->
+    <div class="option">
+      <div class="option-top">
+        <img src="logos/B-flat-diamond.svg" alt="Option B">
+        <div>
+          <h3><span class="letter">B</span>The flat diamond</h3>
+          <p>The first version: baklava seen from directly above, which is the diamond shape it's traditionally cut into, with a single pistachio in the centre.</p>
+          <div class="proscons">
+            <div class="good"><h5>Strengths</h5><ul><li>The simplest, cleanest option</li><li>Very strong at tiny sizes</li><li>Easy to print, stamp or emboss</li></ul></div>
+            <div class="bad"><h5>Weaknesses</h5><ul><li>Doesn't clearly read as food; could be a gem or a road sign</li><li>Less warmth and personality</li></ul></div>
+          </div>
+        </div>
+      </div>
+      <div class="tests">
+        <div class="test"><div class="ig"><img src="logos/B-flat-diamond.svg" alt=""></div>Instagram</div>
+        <div class="test"><img class="tab" src="logos/B-flat-diamond.svg" alt="">Tab 32px</div>
+        <div class="test"><img class="tiny" src="logos/B-flat-diamond.svg" alt="">16px</div>
+        <div class="test"><div class="dark"><img src="logos/B-flat-diamond.svg" alt=""></div>Dark</div>
+        <div class="test"><div class="lockup"><img src="logos/B-flat-diamond.svg" alt=""><b>NAPOLI</b></div>With name</div>
+      </div>
+    </div>
+
+    <!-- C -->
+    <div class="option">
+      <div class="option-top">
+        <img src="logos/C-persian-arch.svg" alt="Option C">
+        <div>
+          <h3><span class="letter">C</span>The Persian arch</h3>
+          <p>The baklava piece displayed inside a pointed Persian arch, the shape of doorways and windows in Isfahan's mosques and bazaars, with a small eight-point star above it. It's like seeing the sweet in a shop window.</p>
+          <div class="proscons">
+            <div class="good"><h5>Strengths</h5><ul><li>The most heritage and storytelling of all the options</li><li>Elegant, feels premium</li><li>The arch also works as a frame on boxes and menus</li></ul></div>
+            <div class="bad"><h5>Weaknesses</h5><ul><li>More detail, so it gets busy at small sizes</li><li>The arch can feel more "cultural centre" than "sweet shop" if overused</li></ul></div>
+          </div>
+        </div>
+      </div>
+      <div class="tests">
+        <div class="test"><div class="ig"><img src="logos/C-persian-arch.svg" alt=""></div>Instagram</div>
+        <div class="test"><img class="tab" src="logos/C-persian-arch.svg" alt="">Tab 32px</div>
+        <div class="test"><img class="tiny" src="logos/C-persian-arch.svg" alt="">16px</div>
+        <div class="test"><div class="dark"><img src="logos/C-persian-arch.svg" alt=""></div>Dark</div>
+        <div class="test"><div class="lockup"><img src="logos/C-persian-arch.svg" alt=""><b>NAPOLI</b></div>With name</div>
+      </div>
+    </div>
+
+    <!-- D -->
+    <div class="option">
+      <div class="option-top">
+        <img src="logos/D-star-monogram.svg" alt="Option D">
+        <div>
+          <h3><span class="letter">D</span>The star monogram</h3>
+          <p>A classic serif "N" for Napoli, set inside the eight-point star (<i>khatam</i>) found in Persian tilework. The European letter sits inside the Persian star: the whole brand idea in one symbol.</p>
+          <div class="proscons">
+            <div class="good"><h5>Strengths</h5><ul><li>Most elegant and timeless</li><li>Tells the "two cultures" story</li><li>Beautiful as a gold-foil stamp on boxes</li></ul></div>
+            <div class="bad"><h5>Weaknesses</h5><ul><li>Doesn't say "sweets" by itself</li><li>Lettermarks need years of exposure before people recognize them</li></ul></div>
+          </div>
+        </div>
+      </div>
+      <div class="tests">
+        <div class="test"><div class="ig"><img src="logos/D-star-monogram.svg" alt=""></div>Instagram</div>
+        <div class="test"><img class="tab" src="logos/D-star-monogram.svg" alt="">Tab 32px</div>
+        <div class="test"><img class="tiny" src="logos/D-star-monogram.svg" alt="">16px</div>
+        <div class="test"><div class="dark"><img src="logos/D-star-monogram.svg" alt=""></div>Dark</div>
+        <div class="test"><div class="lockup"><img src="logos/D-star-monogram.svg" alt=""><b>NAPOLI</b></div>With name</div>
+      </div>
+    </div>
+
+    <!-- E -->
+    <div class="option">
+      <div class="option-top">
+        <img src="logos/E-night-star.svg" alt="Option E">
+        <div>
+          <h3><span class="letter">E</span>The night star</h3>
+          <p>A charcoal tile that matches the storefront trim, with a gold eight-point star outline and a pistachio baklava diamond at its heart. The darkest and most luxurious option.</p>
+          <div class="proscons">
+            <div class="good"><h5>Strengths</h5><ul><li>Stands out in a feed full of white and beige</li><li>Feels high-end, like a gift box</li><li>Matches the building</li></ul></div>
+            <div class="bad"><h5>Weaknesses</h5><ul><li>Dark and gold can feel formal rather than cosy</li><li>Pistachio green becomes a small accent instead of the hero</li></ul></div>
+          </div>
+        </div>
+      </div>
+      <div class="tests">
+        <div class="test"><div class="ig"><img src="logos/E-night-star.svg" alt=""></div>Instagram</div>
+        <div class="test"><img class="tab" src="logos/E-night-star.svg" alt="">Tab 32px</div>
+        <div class="test"><img class="tiny" src="logos/E-night-star.svg" alt="">16px</div>
+        <div class="test"><div class="dark"><img src="logos/E-night-star.svg" alt=""></div>Dark</div>
+        <div class="test"><div class="lockup"><img src="logos/E-night-star.svg" alt=""><b>NAPOLI</b></div>With name</div>
+      </div>
+    </div>
+
+    <!-- F -->
+    <div class="option">
+      <div class="option-top">
+        <img src="logos/F-cake-and-baklava.svg" alt="Option F">
+        <div>
+          <h3><span class="letter">F</span>Cake and baklava together</h3>
+          <p>A slice of layered cake with a berry on top, and the baklava piece in front of it. The sign literally says "Cake · Baklava", and this shows both in one picture, drawn in the same angled style.</p>
+          <div class="proscons">
+            <div class="good"><h5>Strengths</h5><ul><li>Matches the full name of the shop</li><li>Tells people you're not only baklava</li><li>Warm and inviting, with a pop of berry red</li></ul></div>
+            <div class="bad"><h5>Weaknesses</h5><ul><li>Two objects means each one is smaller, so it gets busy fast</li><li>At browser-tab size it becomes two blobs</li><li>Inside the round badge it's crowded (see the sign test)</li></ul></div>
+          </div>
+        </div>
+      </div>
+      <div class="tests">
+        <div class="test"><div class="ig"><img src="logos/F-cake-and-baklava.svg" alt=""></div>Instagram</div>
+        <div class="test"><img class="tab" src="logos/F-cake-and-baklava.svg" alt="">Tab 32px</div>
+        <div class="test"><img class="tiny" src="logos/F-cake-and-baklava.svg" alt="">16px</div>
+        <div class="test"><div class="dark"><img src="logos/F-cake-and-baklava.svg" alt=""></div>Dark</div>
+        <div class="test"><div class="lockup"><img src="logos/F-cake-and-baklava.svg" alt=""><b>NAPOLI</b></div>With name</div>
+        <div class="test"><img src="logos/F-cake-and-baklava-badge.svg" alt="" style="width:90px">Sign badge</div>
+      </div>
+    </div>
+
+    <!-- G -->
+    <div class="option">
+      <div class="option-top">
+        <img src="logos/G-line-icon.svg" alt="Option G" style="background:#fff;border-radius:48px">
+        <div>
+          <h3><span class="letter">G</span>The line icon</h3>
+          <p>The same cake and baklava, drawn as clean single lines like the icons on an iPhone. The only colours are one red berry and one green pistachio.</p>
+          <div class="proscons">
+            <div class="good"><h5>Strengths</h5><ul><li>The most "Apple" of all the options</li><li>Prints in one colour: stamps, cups, paper bags, window decals</li><li>Shows both cake and baklava without feeling heavy</li></ul></div>
+            <div class="bad"><h5>Weaknesses</h5><ul><li>Less appetizing than full colour, since you don't see the golden pastry</li><li>Thin lines fade at tiny sizes</li></ul></div>
+          </div>
+        </div>
+      </div>
+      <div class="tests">
+        <div class="test"><div class="ig"><img src="logos/G-line-icon.svg" alt=""></div>Instagram</div>
+        <div class="test"><img class="tab" src="logos/G-line-icon.svg" alt="">Tab 32px</div>
+        <div class="test"><img class="tiny" src="logos/G-line-icon.svg" alt="">16px</div>
+        <div class="test"><div class="lockup"><img src="logos/G-line-icon.svg" alt=""><b>NAPOLI</b></div>With name</div>
+      </div>
+    </div>
+
+    <!-- COLOURWAYS -->
+    <h3 style="margin-top:48px">Colour styles for option A</h3>
+    <p class="muted">The same drawing on different backgrounds. Each one gives the brand a different mood.</p>
+    <div class="grid g5" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <div class="swatch"><div style="padding:20px 20px 0"><img src="logos/A-baklava-piece.svg" alt="" style="width:100%"></div><div><h4>Pistachio</h4><p>Fresh, friendly, unmistakably about pistachio. My pick.</p></div></div>
+      <div class="swatch"><div style="padding:20px 20px 0"><img src="logos/A-colour-cream.svg" alt="" style="width:100%"></div><div><h4>Cream</h4><p>Soft and minimal. Lovely on boxes, but it disappears on white backgrounds.</p></div></div>
+      <div class="swatch"><div style="padding:20px 20px 0"><img src="logos/A-colour-charcoal.svg" alt="" style="width:100%"></div><div><h4>Charcoal</h4><p>Matches the storefront. The golden baklava glows on it. Premium.</p></div></div>
+      <div class="swatch"><div style="padding:20px 20px 0"><img src="logos/A-colour-burgundy.svg" alt="" style="width:100%"></div><div><h4>Burgundy</h4><p>Matches the awning. Rich and festive, great for Nowruz, Yalda or holiday packaging.</p></div></div>
+    </div>
+    <div class="insight"><b>Idea: one logo, seasonal colours.</b><br>Keep pistachio as the everyday logo, and switch to burgundy for Yalda and the winter holidays or charcoal for gift boxes. Big brands do this to stay fresh without confusing anyone.</div>
+
+    <h3 style="margin-top:48px">Side-by-side scorecard</h3>
+    <p class="muted">My honest rating, out of five.</p>
+    <table>
+      <thead><tr><th>Option</th><th>Says "sweets"</th><th>Heritage</th><th>Clean &amp; simple</th><th>Works tiny</th><th>Memorable</th></tr></thead>
+      <tbody>
+        <tr><td>A · Baklava piece</td><td class="dots">●●●●●</td><td class="dots">●●●○○</td><td class="dots">●●●●○</td><td class="dots">●●●●○</td><td class="dots">●●●●●</td></tr>
+        <tr><td>B · Flat diamond</td><td class="dots">●●○○○</td><td class="dots">●●○○○</td><td class="dots">●●●●●</td><td class="dots">●●●●●</td><td class="dots">●●●○○</td></tr>
+        <tr><td>C · Persian arch</td><td class="dots">●●●●○</td><td class="dots">●●●●●</td><td class="dots">●●●○○</td><td class="dots">●●○○○</td><td class="dots">●●●●○</td></tr>
+        <tr><td>D · Star monogram</td><td class="dots">●○○○○</td><td class="dots">●●●●●</td><td class="dots">●●●●○</td><td class="dots">●●●●○</td><td class="dots">●●●○○</td></tr>
+        <tr><td>E · Night star</td><td class="dots">●●○○○</td><td class="dots">●●●●○</td><td class="dots">●●●●○</td><td class="dots">●●●●○</td><td class="dots">●●●●○</td></tr>
+        <tr><td>F · Cake + baklava</td><td class="dots">●●●●●</td><td class="dots">●●●○○</td><td class="dots">●●○○○</td><td class="dots">●●○○○</td><td class="dots">●●●●○</td></tr>
+        <tr><td>G · Line icon</td><td class="dots">●●●●○</td><td class="dots">●●○○○</td><td class="dots">●●●●●</td><td class="dots">●●●○○</td><td class="dots">●●●○○</td></tr>
+      </tbody>
+    </table>
+    <div class="insight"><b>My recommendation: A as the main logo, with D as the secondary stamp.</b> If showing cake matters to you, F works well as a large picture (sign, banner, website hero), but A stays the profile picture.<br>A tells a stranger scrolling Instagram "this place makes baklava" in half a second, which is what a new shop needs most. D is perfect for gold foil on gift boxes and stickers, where elegance matters more than explanation. Using a main logo plus a secondary mark is common practice for premium brands.</div>
+  </div>
+</section>
+
+<!-- WEBSITE DECISIONS -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Website</p>
+    <h2>Why the website works the way it does</h2>
+    <div class="grid g2">
+      <div class="insight"><b>Menu organized the way Iranian bakeries do it.</b><br>Persian bakeries divide sweets into <span class="fa">شیرینی خشک</span> dry sweets, <span class="fa">شیرینی تر</span> cream pastries and <span class="fa">شیرینی شربتی</span> syrup sweets. Persian customers recognize this right away, which builds trust. Everyone else learns something new, which builds curiosity.</div>
+      <div class="insight"><b>Clean menu first, story on tap.</b><br>Each card shows only the name, a short catchy line and the price. Tapping it slides up a panel, like on an iPhone, with the history, ingredients and allergens. The page never feels crowded, but the depth is there for anyone curious.</div>
+      <div class="insight"><b>Persian names next to the English, French for the European items.</b><br>"Baklava" with <span class="fa">باقلوا</span> under it, "Croissant" with <i>au beurre</i>. That's the two-cultures idea told through the menu itself.</div>
+      <div class="insight"><b>Arches and the eight-point star.</b><br>Photo frames have an arched top, a shape shared by Persian and European architecture. A faint eight-point star pattern from Persian tilework sits in the background. Together they add soul without adding clutter.</div>
+      <div class="insight"><b>Prices based on real Persian bakeries.</b><br>Suggested prices come from Persian bakeries in Richmond Hill and Toronto, for example cream pastries around $45/kg and bamieh around $15 per 400 g, so we start close to what customers already expect. They are only suggestions for you to adjust.</div>
+      <div class="insight"><b>Built to be found.</b><br>The site tells Google it's a pastry and sweets shop in Cambridge, Ontario, loads fast on phones, and costs almost nothing to host. Together with a Google Business Profile listed as a <i>pastry shop</i> and <i>dessert shop</i>, it puts the shop in "baklava near me" and "dessert near me" searches.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DECISIONS -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">What we need from you</p>
+    <h2>Seven quick decisions</h2>
+    <div class="grid g2">
+      <div class="decision"><b class="n">1</b><div><h4>Pick a logo</h4><p>A to G, a colour style, or a mix of them.</p></div></div>
+      <div class="decision"><b class="n">2</b><div><h4>Approve the colours</h4><p>Pistachio, cream, charcoal and honey gold.</p></div></div>
+      <div class="decision"><b class="n">3</b><div><h4>Final menu and prices</h4><p>Which sweets you'll carry and what each costs.</p></div></div>
+      <div class="decision"><b class="n">4</b><div><h4>Confirm the ingredients</h4><p>Especially nuts, wheat, milk and eggs. This is important for customers with allergies.</p></div></div>
+      <div class="decision"><b class="n">5</b><div><h4>Phone number</h4><p>And confirm the address (250 King Street West, Cambridge) and hours (daily, 9 AM to 8 PM).</p></div></div>
+      <div class="decision"><b class="n">6</b><div><h4>Your story</h4><p>Two or three sentences: why you opened the shop and what makes these sweets special to you.</p></div></div>
+      <div class="decision"><b class="n">7</b><div><h4>Photos</h4><p>Good daylight photos of each sweet. They will sell more than any design.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">All logo files are in <code>brand/logos/</code>. Before printing, convert the text in the SVG files to outlines.</div>
+</footer>
+</body>
+</html>

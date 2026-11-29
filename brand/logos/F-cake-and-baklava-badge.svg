@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Napoli Pastry and Sweets">
+  <!--
+    Cleaned-up round badge (replaces the old sign logo).
+    The curved text sits on true arcs so "PASTRY & SWEETS" reads evenly.
+    Before sending to a sign or print shop: open in Figma, Inkscape or Illustrator
+    and convert the text to outlines so the font can't change.
+  -->
+  <defs>
+    <path id="arcTop" d="M 66 256 A 190 190 0 0 1 446 256"/>
+    <path id="arcBottom" d="M 44 256 A 212 212 0 0 0 468 256"/>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B3D195"/>
+      <stop offset="1" stop-color="#8DB26C"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EFC16E"/>
+      <stop offset="1" stop-color="#D49641"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="256" cy="256" r="250" fill="#2F343A"/>
+  <circle cx="256" cy="256" r="236" fill="#FBF8F1"/>
+
+  <g font-family="'Cormorant Garamond', 'Playfair Display', Georgia, serif" font-weight="600" fill="#2F343A" letter-spacing="9">
+    <text font-size="32"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">PASTRY &amp; SWEETS</textPath></text>
+    <text font-size="32"><textPath href="#arcBottom" startOffset="50%" text-anchor="middle">CAKE · BAKLAVA</textPath></text>
+  </g>
+
+  <circle cx="54" cy="256" r="6" fill="#8DB26C"/>
+  <circle cx="458" cy="256" r="6" fill="#8DB26C"/>
+
+  <circle cx="256" cy="256" r="152" fill="url(#tile)"/>
+
+  <g transform="translate(256 256) scale(0.62) translate(-256 -262)">
+  <!-- CAKE SLICE (tip pointing toward you, both cut sides showing layers) -->
+  <g transform="translate(204 196) scale(1.15)">
+    <path d="M0 60 L60 -50 L60 30 L0 140 Z" fill="#EBCB8E"/>
+    <path d="M0 60 L-110 0 L-110 80 L0 140 Z" fill="#F6E1B0"/>
+    <!-- cream layers -->
+    <g fill="none" stroke="#FFFDF6" stroke-width="9" stroke-linejoin="round">
+      <path d="M-110 30 L0 90 L60 -20"/>
+      <path d="M-110 58 L0 118 L60 8"/>
+    </g>
+    <!-- frosting band on top edge -->
+    <path d="M-110 0 L0 60 L60 -50 L60 -38 L0 74 L-110 14 Z" fill="#FFFDF6"/>
+    <!-- top -->
+    <path d="M0 60 L-110 0 Q-70 -72 60 -50 Z" fill="#FFF9EE" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+    <!-- berry + cream -->
+    <circle cx="-28" cy="-22" r="17" fill="#FFFFFF"/>
+    <circle cx="-28" cy="-34" r="12" fill="#A8283A"/>
+    <circle cx="-32" cy="-38" r="3.5" fill="#E8707E"/>
+  </g>
+
+  <!-- BAKLAVA PIECE (in front) -->
+  <g transform="translate(330 318) scale(0.6) translate(-256 -256)">
+    <path d="M106 220 L256 304 L256 376 L106 292 Z" fill="#FBEBC8"/>
+    <path d="M256 304 L406 220 L406 292 L256 376 Z" fill="#F0D39C"/>
+    <g fill="none" stroke="#D9A456" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M110 244 L256 326 L402 244"/>
+      <path d="M110 268 L256 350 L402 268"/>
+    </g>
+    <path d="M256 136 L406 220 L256 304 L106 220 Z" fill="url(#top)" stroke="#F7D48E" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="256" cy="220" r="17" fill="#4F6B2F"/>
+    <circle cx="230" cy="211" r="12" fill="#6E9142"/>
+    <circle cx="282" cy="211" r="12" fill="#6E9142"/>
+    <circle cx="240" cy="234" r="11" fill="#5E7F3A"/>
+    <circle cx="273" cy="235" r="11" fill="#5E7F3A"/>
+    <circle cx="256" cy="196" r="10" fill="#86A95E"/>
+  </g>
+  </g>
+</svg>
