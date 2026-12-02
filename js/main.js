@@ -230,7 +230,7 @@ if (track) track.innerHTML += track.innerHTML;
 // 2. Scroll reveal: fade things up as they come into view, siblings one after another
 const revealTargets = document.querySelectorAll(
   '.section-head > *, .category-head, .card, .price-list li, .steps li, .info, .map, ' +
-  '.pillars li, .follow-inner > *, .members-copy > *, .members-card, #cakes .split > div:first-child > *, #visit .split > div:first-child > *, .allergy-note'
+  '.about-copy > *, .follow-inner > *, .members-copy > *, .members-card, #cakes .split > div:first-child > *, #visit .split > div:first-child > *, .allergy-note'
 );
 revealTargets.forEach(el => {
   el.classList.add('reveal');
@@ -270,3 +270,16 @@ window.addEventListener('scroll', () => {
     ticking = false;
   });
 }, { passive: true });
+
+// 5. About: the photo stack fans out once it comes into view
+const stack = document.querySelector('.about-photos');
+if (stack) {
+  if ('IntersectionObserver' in window && !calm) {
+    const fan = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) { stack.classList.add('fanned'); fan.disconnect(); }
+    }, { threshold: 0.35 });
+    fan.observe(stack);
+  } else {
+    stack.classList.add('fanned');
+  }
+}
