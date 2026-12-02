@@ -16,37 +16,130 @@ nav.querySelectorAll('a').forEach(link =>
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
+// ---------- Settings from js/site-config.js ----------
+const CFG = Object.assign({ membershipForm: "", memberOffer: "", phone: "", instagram: "", facebook: "", tiktok: "", googleReviews: "", email: "", openingDate: "",
+  hours: { mon: [9, 20], tue: [9, 20], wed: [9, 20], thu: [9, 20], fri: [9, 20], sat: [10, 18], sun: [10, 17] },
+  showPrices: true }, window.SITE || (typeof SITE !== 'undefined' ? SITE : {}));
+
+// Contact links: fill the ones that exist, hide the ones that are empty
+(function applyContacts() {
+  const href = {
+    phone: CFG.phone && 'tel:' + CFG.phone.replace(/[^0-9+]/g, ''),
+    instagram: CFG.instagram, facebook: CFG.facebook, tiktok: CFG.tiktok, googleReviews: CFG.googleReviews,
+    membershipForm: CFG.membershipForm,
+    email: CFG.email && 'mailto:' + CFG.email
+  };
+  document.querySelectorAll('[data-contact]').forEach(a => {
+    const key = a.dataset.contact;
+    if (href[key]) {
+      a.href = href[key];
+      if (a.hasAttribute('data-show-value')) a.textContent = CFG[key];
+    } else {
+      a.remove();
+    }
+  });
+  document.querySelectorAll('[data-contact-row]').forEach(el => { if (!href[el.dataset.contactRow]) el.remove(); });
+  // "Ask us in store" only when there is no way to contact the shop online
+  const anyContact = href.phone || href.instagram || href.facebook || href.email;
+  document.querySelectorAll('[data-contact-fallback]').forEach(el => { if (anyContact) el.remove(); });
+  if (!href.membershipForm) document.querySelectorAll('a[href="#members"]').forEach(a => a.remove());
+  const offer = document.getElementById('member-offer');
+  if (offer && CFG.memberOffer) offer.textContent = CFG.memberOffer;
+  // sections that only make sense with links (Instagram / reviews band)
+  document.querySelectorAll('[data-contact-group]').forEach(el => { if (!el.querySelector('[data-contact]')) el.remove(); });
+})();
+
+// ---------- Hours: weekly table, today's hours, opening soon / open now ----------
+const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+const DAY_NAMES = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
+const fmtHour = h => {
+  const hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+  const suffix = hh >= 12 ? 'PM' : 'AM';
+  const h12 = ((hh + 11) % 12) + 1;
+  return mm ? `${h12}:${String(mm).padStart(2, '0')} ${suffix}` : `${h12} ${suffix}`;
+};
+const fmtRange = r => r ? `${fmtHour(r[0])} to ${fmtHour(r[1])}` : 'Closed';
+
+(function showHours() {
+  const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Toronto' }));
+  const todayKey = DAYS[now.getDay()];
+  const today = CFG.hours[todayKey];
+  const ymd = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+  // Weekly table, grouping days with the same hours (e.g. "Mon to Fri")
+  const order = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+  const groups = [];
+  order.forEach(d => {
+    const last = groups[groups.length - 1];
+    if (last && String(CFG.hours[d]) === String(CFG.hours[last.days[0]])) last.days.push(d);
+    else groups.push({ days: [d] });
+  });
+  const short = d => DAY_NAMES[d].slice(0, 3);
+  const table = document.getElementById('hours-table');
+  if (table) {
+    table.innerHTML = groups.map(g => {
+      const label = g.days.length > 1 ? `${short(g.days[0])} to ${short(g.days[g.days.length - 1])}` : DAY_NAMES[g.days[0]];
+      const isToday = g.days.includes(todayKey);
+      return `<tr${isToday ? ' class="today"' : ''}><th>${label}</th><td>${fmtRange(CFG.hours[g.days[0]])}</td></tr>`;
+    }).join('');
+  }
+
+  const status = document.getElementById('open-status');
+  const todayHours = document.getElementById('today-hours');
+  const eyebrow = document.getElementById('hero-eyebrow');
+  const visit = document.getElementById('visit-opening');
+  const tile = status && status.closest('.tile');
+
+  let label = '';
+  if (!CFG.openingDate) label = 'Opening soon';
+  else if (CFG.openingDate > ymd) {
+    const d = new Date(CFG.openingDate + 'T12:00:00');
+    label = 'Opening ' + d.toLocaleDateString('en-CA', { month: 'long', day: 'numeric' });
+  }
+
+  if (label) {   // not open yet
+    if (status) status.textContent = label;
+    if (todayHours) todayHours.textContent = 'Open 7 days a week';
+    if (tile) tile.classList.add('is-soon');
+    if (eyebrow) eyebrow.textContent = label + ' in Cambridge';
+    if (visit) { visit.textContent = label; visit.className = 'soon-pill'; }
+    return;
+  }
+  const h = now.getHours() + now.getMinutes() / 60;
+  const open = !!today && h >= today[0] && h < today[1];
+  if (status) status.textContent = open ? 'Open now' : 'Closed now';
+  if (todayHours) todayHours.textContent = today ? `Today ${fmtRange(today)}` : 'Closed today';
+  if (tile) tile.classList.add(open ? 'is-open' : 'is-closed');
+})();
+
 // ---------- Build the menu from js/menu-data.js ----------
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const nativeLabel = (text, lang, cls = '') =>
-  text ? `<span class="${lang === 'fr' ? 'fr' : 'fa'} ${cls}" ${lang === 'fa' ? 'lang="fa"' : ''}>${esc(text)}</span>` : '';
-const priceHTML = it => `${esc(it.price)}${it.unit ? ` <small>${esc(it.unit)}</small>` : ''}`;
+const priceHTML = it => CFG.showPrices ? `${esc(it.price)}${it.unit ? ` <small>${esc(it.unit)}</small>` : ''}` : '';
 const hasStory = it => Boolean(it.story || (it.ingredients && it.ingredients.length));
 
-function cardHTML(it, cat, key) {
+function cardHTML(it, key) {
   return `
-    <button class="card" data-key="${key}" aria-haspopup="dialog">
-      <div class="card-photo">${it.photo ? `<img src="images/menu/${esc(it.photo)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div>
+    <button class="card${it.photo ? '' : ' no-photo'}" data-key="${key}" aria-haspopup="dialog">
+      ${it.photo ? `<div class="card-photo"><img src="images/menu/${esc(it.photo)}" alt="" loading="lazy" onerror="this.closest('.card').classList.add('no-photo')"></div>` : ''}
       <div class="card-body">
         <div class="card-row"><h4>${esc(it.name)}</h4><span class="price">${priceHTML(it)}</span></div>
-        ${nativeLabel(it.native, cat.lang, 'small-fa')}
         <p class="tagline">${esc(it.tagline)}</p>
         <div class="card-foot">
           ${it.tag ? `<span class="tag">${esc(it.tag)}</span>` : '<span></span>'}
-          <span class="more">Story &amp; ingredients <span aria-hidden="true">›</span></span>
+          <span class="more">Details <span aria-hidden="true">›</span></span>
         </div>
       </div>
     </button>`;
 }
 
-function rowHTML(it, cat, key) {
+function rowHTML(it, key) {
   const clickable = hasStory(it);
   const tag = clickable ? 'button' : 'div';
   return `
     <li>
       <${tag} class="row${clickable ? ' row-link' : ''}" ${clickable ? `data-key="${key}" aria-haspopup="dialog"` : ''}>
         <div>
-          <h4>${esc(it.name)} ${nativeLabel(it.native, cat.lang, 'small-fa')}</h4>
+          <h4>${esc(it.name)}</h4>
           ${it.tagline ? `<p>${esc(it.tagline)}</p>` : ''}
         </div>
         <span class="price">${priceHTML(it)}${clickable ? ' <span class="chev" aria-hidden="true">›</span>' : ''}</span>
@@ -55,39 +148,58 @@ function rowHTML(it, cat, key) {
 }
 
 const root = document.getElementById('menu-root');
+const tabs = document.querySelector('.chips');
 const lookup = {};
 
-root.innerHTML = MENU.map(cat => {
+root.innerHTML = MENU.map((cat, ci) => {
   const items = cat.items.map((it, i) => {
     const key = `${cat.id}-${i}`;
-    lookup[key] = { it, cat };
-    return cat.layout === 'cards' ? cardHTML(it, cat, key) : rowHTML(it, cat, key);
+    lookup[key] = it;
+    return cat.layout === 'cards' ? cardHTML(it, key) : rowHTML(it, key);
   }).join('');
   return `
-    <section id="${cat.id}" class="category">
+    <section id="${cat.id}" class="category" role="tabpanel" aria-labelledby="tab-${cat.id}" ${ci ? 'hidden' : ''}>
       <div class="category-head">
         <h3>${esc(cat.title)}</h3>
-        ${nativeLabel(cat.native, cat.lang)}
-        <p>${esc(cat.intro)}</p>
+        ${cat.intro ? `<p>${esc(cat.intro)}</p>` : ''}
       </div>
       ${cat.layout === 'cards' ? `<div class="menu-grid">${items}</div>` : `<ul class="price-list">${items}</ul>`}
       ${cat.note ? `<p class="note">${cat.note}</p>` : ''}
     </section>`;
 }).join('');
 
-// ---------- Story sheet ----------
+// ---------- Category tabs: one category visible at a time ----------
+tabs.innerHTML = MENU.map((cat, ci) =>
+  `<button role="tab" id="tab-${cat.id}" aria-controls="${cat.id}" aria-selected="${ci === 0}" class="${ci === 0 ? 'active' : ''}">${esc(cat.title.split(' & ')[0])}</button>`
+).join('');
+
+tabs.addEventListener('click', e => {
+  const btn = e.target.closest('[role="tab"]');
+  if (!btn) return;
+  tabs.querySelectorAll('[role="tab"]').forEach(b => {
+    const on = b === btn;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on);
+    document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+  });
+  btn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  // keep the menu in view if the tab bar is stuck to the top
+  const menuTop = document.getElementById('menu').getBoundingClientRect().top;
+  if (menuTop < -40) document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+});
+
+// ---------- Detail sheet ----------
 const sheet = document.getElementById('sheet');
 const $ = id => document.getElementById(id);
 
 function openSheet(key) {
-  const { it, cat } = lookup[key];
+  const it = lookup[key];
   $('sheet-title').textContent = it.name;
-  $('sheet-native').innerHTML = nativeLabel(it.native, cat.lang);
   $('sheet-tagline').textContent = it.tagline || '';
   $('sheet-story').textContent = it.story || '';
   $('sheet-price').innerHTML = priceHTML(it);
   $('sheet-photo').innerHTML = it.photo
-    ? `<img src="images/menu/${esc(it.photo)}" alt="${esc(it.name)}" onerror="this.remove()">` : '';
+    ? `<img src="images/menu/${esc(it.photo)}" alt="${esc(it.name)}" onerror="this.parentElement.hidden = true">` : '';
   $('sheet-photo').hidden = !it.photo;
 
   const ing = it.ingredients || [];
@@ -118,7 +230,7 @@ if (track) track.innerHTML += track.innerHTML;
 // 2. Scroll reveal: fade things up as they come into view, siblings one after another
 const revealTargets = document.querySelectorAll(
   '.section-head > *, .category-head, .card, .price-list li, .steps li, .info, .map, ' +
-  '.story-photo, #about .split > div:last-child > *, #cakes .split > div:first-child > *, #visit .split > div:first-child > *, .allergy-note'
+  '.pillars li, .follow-inner > *, .members-copy > *, .members-card, #cakes .split > div:first-child > *, #visit .split > div:first-child > *, .allergy-note'
 );
 revealTargets.forEach(el => {
   el.classList.add('reveal');
@@ -144,19 +256,7 @@ if ('IntersectionObserver' in window && !calm) {
   revealTargets.forEach(el => el.classList.add('in'));
 }
 
-// 3. Sticky category chips: highlight the category on screen
-const chipLinks = [...document.querySelectorAll('.chips a')];
-if ('IntersectionObserver' in window) {
-  const spy = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      chipLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
-    });
-  }, { rootMargin: '-35% 0px -60% 0px' });
-  document.querySelectorAll('.category').forEach(c => spy.observe(c));
-}
-
-// 4. Header shadow + gentle drift of the hero badge while scrolling
+// 3. Header shadow + gentle drift of the hero badge while scrolling
 const header = document.querySelector('.site-header');
 const heroArt = document.querySelector('.hero-art');
 let ticking = false;

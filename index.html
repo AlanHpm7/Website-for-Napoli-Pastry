@@ -3,23 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Napoli Cake &amp; Baklava | Persian Sweets &amp; European Pastry in Cambridge, ON</title>
-  <meta name="description" content="Napoli Cake & Baklava in Cambridge, Ontario: Persian baklava, bamieh, cream pastries, dry sweets, croissants, cakes and coffee. Fresh every day.">
-  <meta name="theme-color" content="#FBF8F1">
+  <title>Napoli Cake &amp; Baklava | Desserts &amp; Coffee in Cambridge, ON</title>
+  <meta name="description" content="Napoli Cake & Baklava is an international pastry shop in Cambridge, Ontario: premium baklava, cakes and pastries from around the world. Open 7 days a week.">
+  <meta name="theme-color" content="#FDF5E6">
   <!-- PREVIEW ONLY: keeps Google from listing the site. Delete this line on launch day (and in robots.txt). -->
   <meta name="robots" content="noindex, nofollow">
 
   <!-- Social share preview (Instagram, WhatsApp, Facebook) -->
   <meta property="og:title" content="Napoli Cake & Baklava">
-  <meta property="og:description" content="Persian sweets and European pastry in Cambridge, Ontario. Open daily.">
+  <meta property="og:description" content="Premium baklava, cakes and pastries from around the world. Cambridge, Ontario. Open 7 days a week.">
   <meta property="og:type" content="website">
   <!-- After deploying, add: <meta property="og:image" content="https://YOUR-DOMAIN/assets/og-image.jpg"> -->
 
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Vazirmatn:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=15">
   <script>document.documentElement.classList.add('js')</script>
 
   <!-- Tells Google this is a pastry and sweets shop (helps local search) -->
@@ -28,15 +29,16 @@
     "@context": "https://schema.org",
     "@type": "FoodEstablishment",
     "name": "Napoli Cake & Baklava",
-    "servesCuisine": ["Persian", "Middle Eastern", "European pastry"],
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "250 King Street West",
+      "streetAddress": "250A King Street West",
       "addressLocality": "Cambridge",
       "addressRegion": "ON",
+      "postalCode": "N3H 1J2",
       "addressCountry": "CA"
     },
-    "openingHours": "Mo-Su 09:00-20:00",
+    "openingHours": ["Mo-Fr 09:00-19:00", "Sa 10:00-18:00", "Su 10:00-17:00"],
+    "sameAs": ["https://www.instagram.com/napolicakebaklava/", "https://www.facebook.com/share/1FAkvQMS3Q/"],
     "priceRange": "$$"
   }
   </script>
@@ -46,10 +48,10 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Napoli home">
-        <img src="assets/logo-mark.svg" alt="" width="42" height="42">
+        <img src="assets/logo-icon.webp" alt="" width="62" height="45" class="brand-icon">
         <span class="brand-text">
           <span class="brand-name">Napoli</span>
-          <span class="brand-sub">Cake · Baklava</span>
+          <span class="brand-sub">Cake &amp; Baklava</span>
         </span>
       </a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
@@ -57,8 +59,8 @@
       </button>
       <nav class="nav" aria-label="Main">
         <a href="#menu">Menu</a>
-        <a href="#cakes">Custom cakes</a>
         <a href="#about">About</a>
+        <a href="#members">Members</a>
         <a href="#visit" class="btn btn-small">Visit us</a>
       </nav>
     </div>
@@ -67,32 +69,45 @@
   <main id="top">
 
     <!-- HERO -->
-    <section class="hero pattern">
+    <section class="hero">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="fa" lang="fa">خوش آمدید</span> · Welcome</p>
-          <h1>Persian sweets and European pastry, under one roof.</h1>
-          <p class="lead">Rosewater baklava, saffron bamieh, cream pastries and buttery croissants, fresh every day in Cambridge. Take a box home or stay for a coffee.</p>
-          <div class="hero-actions">
-            <a href="#menu" class="btn">See the menu</a>
-            <a href="#visit" class="btn btn-ghost">Hours &amp; location</a>
-          </div>
+          <p class="eyebrow" id="hero-eyebrow">Welcome to Napoli</p>
+          <h1>Premium baklava, cakes and pastries from around the world.</h1>
+          <p class="lead">An international pastry shop in Cambridge. Take a box home, or stay for a coffee.</p>
+          <nav class="quick" aria-label="Quick links">
+            <a href="#menu" class="tile">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
+              <b>Menu</b><span>Baklava, cakes, pastries</span>
+            </a>
+            <a href="#visit" class="tile">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+              <b id="open-status">Open 7 days</b><span id="today-hours">Open 7 days a week</span>
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=250A+King+Street+West+Cambridge+Ontario+N3H+1J2" class="tile" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg>
+              <b>Directions</b><span>250A King St W</span>
+            </a>
+            <a href="#" class="tile" data-contact="instagram" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg>
+              <b>Instagram</b><span>Follow us</span>
+            </a>
+          </nav>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="arch">
-            <img src="assets/logo-badge.svg" alt="">
-          </div>
+        <div class="hero-art">
+          <!-- The official Napoli logo -->
+          <img class="hero-logo" src="assets/logo-full-1000.webp" alt="Napoli Cake &amp; Baklava, desserts and coffee" width="1000" height="599" fetchpriority="high">
         </div>
       </div>
     </section>
 
     <!-- STRIP (from the shop-window lettering) -->
-    <div class="strip" aria-label="Open daily, 9 AM to 8 PM. Fresh baklava, cakes and pastries. Specialty cakes to order.">
+    <div class="strip" aria-label="Open 7 days a week. Desserts and coffee. Fresh baklava, cakes and pastries.">
       <div class="strip-track" aria-hidden="true">
-        <span>Open daily, 9 to 8</span><i></i>
+        <span>Open 7 days a week</span><i></i>
+        <span>Desserts &amp; coffee</span><i></i>
         <span>Fresh baklava, cakes &amp; pastries</span><i></i>
-        <span>Specialty cakes to order</span><i></i>
-        <span class="fa" lang="fa">شیرینی تازه</span><i></i>
+        <span>Pastries from around the world</span><i></i>
       </div>
     </div>
 
@@ -100,19 +115,13 @@
     <section id="menu" class="section">
       <div class="container">
         <header class="section-head">
-          <img src="assets/star.svg" alt="" class="ornament">
-          <h2>Every sweet has a story.</h2>
-          <p class="lead">From the sweet shops of Tehran to the cafés of Vienna. Tap any one to hear where it comes from.</p>
+          <p class="eyebrow">The menu</p>
+          <h2>Fresh in the case</h2>
+          <p class="lead">Baklava, cakes and pastries from around the world. Tap any sweet for details.</p>
         </header>
 
-        <nav class="chips" aria-label="Menu categories">
-          <a href="#syrup">Syrup sweets</a>
-          <a href="#fresh">Cream pastries</a>
-          <a href="#dry">Dry sweets</a>
-          <a href="#european">European</a>
-          <a href="#cake-menu">Cakes</a>
-          <a href="#drinks">Coffee</a>
-        </nav>
+        <!-- Tabs are built from js/menu-data.js: one category is shown at a time -->
+        <div class="chips" role="tablist" aria-label="Menu categories"></div>
 
         <!-- Built from js/menu-data.js. Edit items, prices and stories there. -->
         <div id="menu-root"></div>
@@ -120,59 +129,95 @@
       </div>
     </section>
 
-    <!-- CUSTOM CAKES -->
-    <section id="cakes" class="section section-tint pattern">
-      <div class="container split">
-        <div>
-          <p class="eyebrow">Celebrations</p>
-          <h2>Specialty cakes &amp; sweet trays</h2>
-          <p class="lead">Birthdays, weddings, Nowruz, Yalda, Eid and office parties. Order a custom cake or a mixed tray of baklava and dry sweets a few days ahead and we'll have it ready.</p>
-          <div class="hero-actions">
-            <a href="tel:+10000000000" class="btn">Call to order</a>
-            <a href="https://instagram.com/" class="btn btn-ghost" target="_blank" rel="noopener">Message on Instagram</a>
-          </div>
-        </div>
-        <ul class="steps">
-          <li><b>1</b><div><h3>Tell us the occasion</h3><p>Size, flavour, date and any message on top.</p></div></li>
-          <li><b>2</b><div><h3>We confirm the details</h3><p>Price and pickup time, usually the same day.</p></div></li>
-          <li><b>3</b><div><h3>Pick it up fresh</h3><p>Boxed and ready on the day.</p></div></li>
+    <!-- WHY NAPOLI (brand) -->
+    <section id="about" class="section">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Why Napoli</p>
+          <h2>Sweets from around the world, on one counter</h2>
+          <p class="lead">Napoli brings together celebration cakes, classic pastries and world favourites like baklava, all in one place in Cambridge. Whatever your taste, there is something here for you.</p>
+        </header>
+        <ul class="pillars">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>
+            <h3>Fresh every morning</h3>
+            <p>The case is restocked daily, so what you take home is at its best.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M5.5 20v-7h13v7M8 13V9.5h8V13M12 9.5V6.5"/><circle cx="12" cy="5" r="1.2"/></svg>
+            <h3>For every occasion</h3>
+            <p>Birthdays, visits, the office or just because. Take home a whole cake or a box of sweets.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c0 1.2 1 1.2 1 2.4M12 3.5c0 1.2 1 1.2 1 2.4"/></svg>
+            <h3>Stay for a coffee</h3>
+            <p>Grab a seat, a coffee and something sweet. Take your time.</p>
+          </li>
         </ul>
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="section">
-      <div class="container split story">
-        <div class="story-photo">
-          <img src="images/menu/story.jpg" alt="A brass samovar and teapot beside bowls of dried fruit and nuts" loading="lazy">
+    <!-- NAPOLI MEMBERS (sign-up runs on the Google Form set in js/site-config.js) -->
+    <section id="members" class="section members-wrap" data-contact-group>
+      <div class="container">
+        <div class="members">
+          <div class="members-copy">
+            <p class="eyebrow">Napoli Members</p>
+            <h2>Join free and get <span id="member-offer">a free sweet with any coffee</span></h2>
+            <p class="lead">Sign up in 30 seconds. We'll email your member code; just show it at the counter.</p>
+            <ul class="perks">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>A welcome treat on your first visit</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Member-only offers through the year</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>First to hear about new sweets</li>
+            </ul>
+            <div class="hero-actions">
+              <a href="#" class="btn" data-contact="membershipForm" target="_blank" rel="noopener">Join Napoli Members</a>
+            </div>
+            <p class="small muted members-note">Free to join. Unsubscribe anytime.</p>
+          </div>
+          <div class="members-card" aria-hidden="true">
+            <img src="assets/logo-icon.webp" alt="" width="180" height="131">
+            <p class="mc-name">NAPOLI</p>
+            <p class="mc-sub">Members</p>
+            <p class="mc-code">NAPOLI-1001</p>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- FOLLOW / REVIEWS (shows only when links are set in js/site-config.js) -->
+    <section id="follow" class="follow" data-contact-group>
+      <div class="container follow-inner">
         <div>
-          <img src="assets/star.svg" alt="" class="ornament ornament-left">
-          <p class="eyebrow">Our story</p>
-          <h2>Where the Persian sweet shop meets the European pastry case</h2>
-          <p class="lead">In Iran, a box of sweets from the <i>qanadi</i> comes to every visit, every celebration and every Nowruz table. We wanted to bring that tradition to Cambridge, next to the croissants and cakes our neighbours love.</p>
-          <p class="muted">TODO: add two or three sentences from the owner. Why did the owner open the shop, and what makes these sweets special to him?</p>
+          <p class="eyebrow">Say hello</p>
+          <h2>Follow along for what's new in the case</h2>
+        </div>
+        <div class="hero-actions">
+          <a href="#" class="btn" data-contact="instagram" target="_blank" rel="noopener">Follow on Instagram</a>
+          <a href="#" class="btn btn-ghost" data-contact="facebook" target="_blank" rel="noopener">Facebook</a>
+          <a href="#" class="btn btn-ghost" data-contact="tiktok" target="_blank" rel="noopener">TikTok</a>
+          <a href="#" class="btn btn-ghost" data-contact="googleReviews" target="_blank" rel="noopener">Leave a Google review</a>
         </div>
       </div>
     </section>
 
     <!-- VISIT -->
-    <section id="visit" class="section section-tint pattern">
+    <section id="visit" class="section section-tint">
       <div class="container split">
         <div>
           <p class="eyebrow">Visit</p>
           <h2>Come say hello</h2>
           <dl class="info">
-            <dt>Address</dt><dd>250 King Street West<br>Cambridge, Ontario</dd>
-            <dt>Phone</dt><dd><a href="tel:+10000000000">TODO</a></dd>
-            <dt>Hours</dt><dd>Open daily<br>9 AM to 8 PM</dd>
+            <dt>Address</dt><dd>250A King Street West<br>Cambridge, Ontario N3H 1J2</dd>
+            <dt data-contact-row="phone">Phone</dt><dd data-contact-row="phone"><a href="#" data-contact="phone" data-show-value></a></dd>
+            <dt>Hours</dt><dd><span id="visit-opening"></span><table class="hours" id="hours-table"><tr><th>Mon to Fri</th><td>9 AM to 7 PM</td></tr><tr><th>Saturday</th><td>10 AM to 6 PM</td></tr><tr><th>Sunday</th><td>10 AM to 5 PM</td></tr></table></dd>
           </dl>
-          <a href="https://www.google.com/maps/search/?api=1&query=250+King+Street+West+Cambridge+Ontario" class="btn" target="_blank" rel="noopener">Get directions</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=250A+King+Street+West+Cambridge+Ontario+N3H+1J2" class="btn" target="_blank" rel="noopener">Get directions</a>
         </div>
         <div class="map">
           <iframe
             title="Map to Napoli Cake & Baklava"
-            src="https://maps.google.com/maps?q=250%20King%20Street%20West%2C%20Cambridge%2C%20Ontario&z=15&output=embed"
+            src="https://maps.google.com/maps?q=250A%20King%20Street%20West%2C%20Cambridge%2C%20Ontario%20N3H%201J2&z=15&output=embed"
             loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
@@ -183,15 +228,17 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="brand">
-        <img src="assets/logo-mark.svg" alt="" width="32" height="32">
+        <img src="assets/logo-icon.webp" alt="" width="48" height="35" class="brand-icon">
         <span class="brand-name">Napoli</span>
       </div>
       <nav class="socials" aria-label="Social">
-        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://tiktok.com/" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://www.google.com/maps/search/?api=1&query=250+King+Street+West+Cambridge+Ontario" target="_blank" rel="noopener">Google</a>
+        <a href="#" data-contact="instagram" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" data-contact="facebook" target="_blank" rel="noopener">Facebook</a>
+        <a href="#" data-contact="tiktok" target="_blank" rel="noopener">TikTok</a>
+        <a href="#" data-contact="googleReviews" target="_blank" rel="noopener">Reviews</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=250A+King+Street+West+Cambridge+Ontario+N3H+1J2" target="_blank" rel="noopener">Google Maps</a>
       </nav>
-      <p class="muted small">© <span id="year"></span> Napoli Cake &amp; Baklava · Cambridge, Ontario</p>
+      <p class="muted small">© <span id="year"></span> Napoli Cake &amp; Baklava · 250A King Street West, Cambridge, Ontario</p>
     </div>
   </footer>
 
@@ -202,7 +249,6 @@
       <div class="sheet-grabber" aria-hidden="true"></div>
       <div class="sheet-photo" id="sheet-photo"></div>
       <div class="sheet-body">
-        <span class="sheet-native" id="sheet-native"></span>
         <h3 id="sheet-title"></h3>
         <p class="sheet-tagline" id="sheet-tagline"></p>
         <p class="sheet-story" id="sheet-story"></p>
@@ -216,7 +262,8 @@
     </div>
   </dialog>
 
-  <script src="js/menu-data.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/site-config.js?v=15"></script>
+  <script src="js/menu-data.js?v=15"></script>
+  <script src="js/main.js?v=15"></script>
 </body>
 </html>

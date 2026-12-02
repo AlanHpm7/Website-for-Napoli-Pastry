@@ -74,11 +74,30 @@ Hosting the site makes it reachable. It doesn't make it appear on Google by itse
 
 ---
 
-## To-do before launch
-- [ ] Fill every `TODO` in `index.html`: address, phone, hours, story, and the info block in `<head>`
-- [ ] Real prices
-- [ ] Food photos in `images/menu/` (natural daylight, top-down or 45° angle)
-- [ ] Real social links in the footer and the "Message on Instagram" button
-- [ ] Google Maps embed in the Visit section
-- [ ] Owner confirms the colours (pistachio green, cream, charcoal)
-- [ ] Update `sitemap.xml` and `robots.txt` with the real domain
+## Launch checklist
+
+Most launch settings live in one small file, **`js/site-config.js`**. Anything you leave blank is hidden automatically, so the site never shows missing information.
+
+**As soon as you have it**
+- [ ] Phone number goes in `phone` (adds "Call to order" buttons and the phone row)
+- [ ] Instagram / TikTok links go in `instagram`, `tiktok` (adds buttons, footer links and the "Follow along" band)
+- [ ] Google reviews link goes in `googleReviews` (from the Google Business Profile, "Ask for reviews"). Adds "Leave a Google review".
+- [ ] Hours are in `hours` (now Mon to Fri 9 to 7, Sat 10 to 6, Sun 10 to 5). Change them there and the tile, table and "Open now" all follow. Also update `openingHours` near the top of `index.html` for Google.
+- [ ] Order email goes in `email` (optional)
+- [ ] Napoli Members: the Google Form link is in `membershipForm` and the offer in `memberOffer`. Keep `memberOffer` the same as OFFER in `marketing/membership/build-membership-form.gs`.
+- [ ] Opening day goes in `openingDate` as `"2026-12-20"` (shows "Opening December 20"; on the day it switches to live "Open now" hours by itself)
+- [ ] Final product list: edit `js/menu-data.js` (Pastries, Cakes, Baklava, Drinks tabs; add or remove items freely)
+- [ ] Owner confirms prices in `js/menu-data.js`. If they aren't confirmed by launch, set `showPrices: false`.
+- [ ] Owner confirms allergens ("contains") for each item in `js/menu-data.js`
+
+**When the professional photos arrive (2 to 3 weeks)**
+- [ ] Replace the files in `images/menu/` using the same names (`baklava.jpg`, `croissant.jpg`, ...). The site picks them up automatically.
+- [ ] Hero photo: save it as `images/hero.jpg` and change the `src` in the hero section of `index.html`
+- [ ] Add a social share image as `assets/og-image.jpg` (1200 x 630) and the `og:image` line in `index.html`
+
+**Launch day**
+- [ ] Remove the `noindex` line in `index.html` and replace `robots.txt` as described in it
+- [ ] Set up the Google Business Profile (categories: Pastry shop, Dessert shop)
+- [ ] After any edit, bump the `?v=` numbers on the CSS and JS links in `index.html` so phones load the new version
+
+**Never upload**: personal files in this folder (for example the resume PDF). Use the provided zip, which only contains website files.
