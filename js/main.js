@@ -14,7 +14,8 @@ nav.querySelectorAll('a').forEach(link =>
   })
 );
 
-document.getElementById('year').textContent = new Date().getFullYear();
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 // ---------- Settings from js/site-config.js ----------
 const CFG = Object.assign({ membershipForm: "", memberOffer: "", phone: "", instagram: "", facebook: "", tiktok: "", googleReviews: "", email: "", openingDate: "",
@@ -35,7 +36,9 @@ const CFG = Object.assign({ membershipForm: "", memberOffer: "", phone: "", inst
       a.href = href[key];
       if (a.hasAttribute('data-show-value')) a.textContent = CFG[key];
     } else {
-      a.remove();
+      // remove the link, and its list bullet too, so no empty bullets are left behind
+      const li = a.closest('li');
+      if (li && li.querySelectorAll('a').length === 1) li.remove(); else a.remove();
     }
   });
   document.querySelectorAll('[data-contact-row]').forEach(el => { if (!href[el.dataset.contactRow]) el.remove(); });
@@ -83,6 +86,13 @@ const fmtRange = r => r ? `${fmtHour(r[0])} to ${fmtHour(r[1])}` : 'Closed';
       return `<tr${isToday ? ' class="today"' : ''}><th>${label}</th><td>${fmtRange(CFG.hours[g.days[0]])}</td></tr>`;
     }).join('');
   }
+
+  document.querySelectorAll('[data-hours-list]').forEach(el => {
+    el.innerHTML = groups.map(g => {
+      const label = g.days.length > 1 ? `${short(g.days[0])} to ${short(g.days[g.days.length - 1])}` : DAY_NAMES[g.days[0]];
+      return `<p><span>${label}</span> ${fmtRange(CFG.hours[g.days[0]])}</p>`;
+    }).join('');
+  });
 
   const status = document.getElementById('open-status');
   const todayHours = document.getElementById('today-hours');
@@ -150,43 +160,60 @@ function rowHTML(it, key) {
 const root = document.getElementById('menu-root');
 const tabs = document.querySelector('.chips');
 const lookup = {};
+MENU.forEach(cat => cat.items.forEach((it, i) => { lookup[`${cat.id}-${i}`] = it; }));
 
-root.innerHTML = MENU.map((cat, ci) => {
-  const items = cat.items.map((it, i) => {
-    const key = `${cat.id}-${i}`;
-    lookup[key] = it;
-    return cat.layout === 'cards' ? cardHTML(it, key) : rowHTML(it, key);
+if (root) {
+  root.innerHTML = MENU.map((cat, ci) => {
+    const items = cat.items.map((it, i) => {
+      const key = `${cat.id}-${i}`;
+      return cat.layout === 'cards' ? cardHTML(it, key) : rowHTML(it, key);
+    }).join('');
+    return `
+      <section id="${cat.id}" class="category" role="tabpanel" aria-labelledby="tab-${cat.id}" ${ci ? 'hidden' : ''}>
+        <div class="category-head">
+          <h3>${esc(cat.title)}</h3>
+          ${cat.intro ? `<p>${esc(cat.intro)}</p>` : ''}
+        </div>
+        ${cat.layout === 'cards' ? `<div class="menu-grid">${items}</div>` : `<ul class="price-list">${items}</ul>`}
+        ${cat.note ? `<p class="note">${cat.note}</p>` : ''}
+      </section>`;
   }).join('');
-  return `
-    <section id="${cat.id}" class="category" role="tabpanel" aria-labelledby="tab-${cat.id}" ${ci ? 'hidden' : ''}>
-      <div class="category-head">
-        <h3>${esc(cat.title)}</h3>
-        ${cat.intro ? `<p>${esc(cat.intro)}</p>` : ''}
-      </div>
-      ${cat.layout === 'cards' ? `<div class="menu-grid">${items}</div>` : `<ul class="price-list">${items}</ul>`}
-      ${cat.note ? `<p class="note">${cat.note}</p>` : ''}
-    </section>`;
-}).join('');
+}
 
 // ---------- Category tabs: one category visible at a time ----------
-tabs.innerHTML = MENU.map((cat, ci) =>
-  `<button role="tab" id="tab-${cat.id}" aria-controls="${cat.id}" aria-selected="${ci === 0}" class="${ci === 0 ? 'active' : ''}">${esc(cat.title.split(' & ')[0])}</button>`
-).join('');
-
-tabs.addEventListener('click', e => {
-  const btn = e.target.closest('[role="tab"]');
-  if (!btn) return;
+function showCategory(id) {
+  if (!tabs) return;
   tabs.querySelectorAll('[role="tab"]').forEach(b => {
-    const on = b === btn;
+    const on = b.getAttribute('aria-controls') === id;
     b.classList.toggle('active', on);
     b.setAttribute('aria-selected', on);
     document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
   });
-  btn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
-  // keep the menu in view if the tab bar is stuck to the top
-  const menuTop = document.getElementById('menu').getBoundingClientRect().top;
-  if (menuTop < -40) document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
-});
+}
+if (tabs && root) {
+  tabs.innerHTML = MENU.map((cat, ci) =>
+    `<button role="tab" id="tab-${cat.id}" aria-controls="${cat.id}" aria-selected="${ci === 0}" class="${ci === 0 ? 'active' : ''}">${esc(cat.title.split(' & ')[0])}</button>`
+  ).join('');
+  tabs.addEventListener('click', e => {
+    const btn = e.target.closest('[role="tab"]');
+    if (!btn) return;
+    showCategory(btn.getAttribute('aria-controls'));
+    btn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    history.replaceState(null, '', '#' + btn.getAttribute('aria-controls'));
+  });
+  // open a category straight from a link, e.g. menu.html#baklava
+  const wanted = location.hash.slice(1);
+  if (wanted && MENU.some(c => c.id === wanted)) showCategory(wanted);
+}
+
+// ---------- Customer favourites on the Home page ----------
+const featured = document.getElementById('featured');
+if (featured && typeof FEATURED !== 'undefined') {
+  featured.innerHTML = FEATURED.map(name => {
+    const key = Object.keys(lookup).find(k => lookup[k].name === name);
+    return key ? cardHTML(lookup[key], key) : '';
+  }).join('');
+}
 
 // ---------- Detail sheet ----------
 const sheet = document.getElementById('sheet');
@@ -210,15 +237,16 @@ function openSheet(key) {
   sheet.showModal();
 }
 
-root.addEventListener('click', e => {
-  const el = e.target.closest('[data-key]');
-  if (el) openSheet(el.dataset.key);
-});
-
-sheet.addEventListener('click', e => {
-  // close on the X or when tapping the dimmed backdrop
-  if (e.target === sheet || e.target.closest('[data-close]')) sheet.close();
-});
+if (sheet) {
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-key]');
+    if (el) openSheet(el.dataset.key);
+  });
+  sheet.addEventListener('click', e => {
+    // close on the X or when tapping the dimmed backdrop
+    if (e.target === sheet || e.target.closest('[data-close]')) sheet.close();
+  });
+}
 
 // ---------- Motion ----------
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -229,8 +257,8 @@ if (track) track.innerHTML += track.innerHTML;
 
 // 2. Scroll reveal: fade things up as they come into view, siblings one after another
 const revealTargets = document.querySelectorAll(
-  '.section-head > *, .category-head, .card, .price-list li, .steps li, .info, .map, ' +
-  '.about-copy > *, .follow-inner > *, .members-copy > *, .members-card, #cakes .split > div:first-child > *, #visit .split > div:first-child > *, .allergy-note'
+  '.featured-head, .category-head, .card, .price-list li, .info, .map, ' +
+  '.members-copy > *, .members-card, .allergy-note'
 );
 revealTargets.forEach(el => {
   el.classList.add('reveal');

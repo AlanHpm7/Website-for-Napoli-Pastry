@@ -133,3 +133,6 @@ const MENU = [
     ]
   }
 ];
+
+/* Customer favourites shown on the Home page (use the exact item names above). */
+const FEATURED = ["Pistachio baklava", "Tiramisu cake", "Cream puff", "Croissant"];
