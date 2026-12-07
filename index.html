@@ -4,31 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Napoli Cake &amp; Baklava | Desserts &amp; Coffee in Cambridge, ON</title>
-  <meta name="description" content="Napoli Cake & Baklava is an international pastry shop in Cambridge, Ontario: premium baklava, cakes and pastries from around the world. Open 7 days a week.">
+  <meta name="description" content="Napoli Cake & Baklava is a pastry shop in Cambridge, Ontario: cakes, pastries, baklava and coffee. Open 7 days a week.">
   <meta name="theme-color" content="#FDF5E6">
-  <!-- PREVIEW ONLY: keeps Google from listing the site. Delete this line on launch day (and in robots.txt). -->
-  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://napolicakebaklava.com/">
 
   <!-- Social share preview (Instagram, WhatsApp, Facebook) -->
-  <meta property="og:title" content="Napoli Cake & Baklava">
-  <meta property="og:description" content="Premium baklava, cakes and pastries from around the world. Cambridge, Ontario. Open 7 days a week.">
+  <meta property="og:title" content="Napoli Cake &amp; Baklava | Desserts &amp; Coffee in Cambridge, ON">
+  <meta property="og:description" content="Napoli Cake & Baklava is a pastry shop in Cambridge, Ontario: cakes, pastries, baklava and coffee. Open 7 days a week.">
   <meta property="og:type" content="website">
-  <!-- After deploying, add: <meta property="og:image" content="https://YOUR-DOMAIN/assets/og-image.jpg"> -->
+  <meta property="og:url" content="https://napolicakebaklava.com/">
+  <meta property="og:image" content="https://napolicakebaklava.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="assets/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=21">
+  <link rel="stylesheet" href="css/styles.css?v=30">
   <script>document.documentElement.classList.add('js')</script>
 
-  <!-- Tells Google this is a pastry and sweets shop (helps local search) -->
+  <!-- Tells Google this is a local food shop (helps local search) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "FoodEstablishment",
     "name": "Napoli Cake & Baklava",
+    "url": "https://napolicakebaklava.com/",
+    "image": "https://napolicakebaklava.com/assets/og-image.jpg",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "250A King Street West",
@@ -43,11 +48,11 @@
   }
   </script>
 </head>
-<body>
+<body class="page-home">
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Napoli home">
+      <a href="./" class="brand" aria-label="Napoli home">
         <img src="assets/logo-icon.webp" alt="" width="62" height="45" class="brand-icon">
         <span class="brand-text">
           <span class="brand-name">Napoli</span>
@@ -58,97 +63,46 @@
         <span></span><span></span>
       </button>
       <nav class="nav" aria-label="Main">
-        <a href="#menu">Menu</a>
-        <a href="#about">About</a>
-        <a href="#members">Members</a>
-        <a href="#visit" class="btn btn-small">Visit us</a>
+        <a href="./" aria-current="page" class="active">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="about.html">About</a>
+        <a href="visit.html">Visit</a>
+        <a href="#" class="btn btn-small" data-contact="membershipForm" target="_blank" rel="noopener">Join Members</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-
-    <!-- HERO -->
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-copy">
           <p class="eyebrow" id="hero-eyebrow">Welcome to Napoli</p>
           <h1>Premium baklava, cakes and pastries from around the world.</h1>
-          <p class="lead">An international pastry shop in Cambridge. Take a box home, or stay for a coffee.</p>
+          <p class="lead">A pastry shop in Cambridge. Take a box home, or stay for a coffee.</p>
           <nav class="quick" aria-label="Quick links">
-            <a href="#menu" class="tile">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
-              <b>Menu</b><span>Baklava, cakes, pastries</span>
-            </a>
-            <a href="#visit" class="tile">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
-              <b id="open-status">Open 7 days</b><span id="today-hours">Open 7 days a week</span>
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=250A+King+Street+West+Cambridge+Ontario+N3H+1J2" class="tile" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg>
-              <b>Directions</b><span>250A King St W</span>
-            </a>
-            <a href="#" class="tile" data-contact="instagram" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg>
-              <b>Instagram</b><span>Follow us</span>
-            </a>
+            <a href="menu.html" class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg><b>Menu</b><span>Pastries, cakes, baklava</span></a>
+            <a href="visit.html" class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><b id="open-status">Open 7 days</b><span id="today-hours">Open 7 days a week</span></a>
+            <a href="https://www.google.com/maps/search/?api=1&query=250A+King+Street+West+Cambridge+Ontario+N3H+1J2" class="tile" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg><b>Directions</b><span>250A King St W</span></a>
+            <a href="#" class="tile" data-contact="instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg><b>Instagram</b><span>Follow us</span></a>
           </nav>
         </div>
         <div class="hero-art">
-          <!-- The official Napoli logo -->
           <img class="hero-logo" src="assets/logo-full-1000.webp" alt="Napoli Cake &amp; Baklava, desserts and coffee" width="1000" height="599" fetchpriority="high">
         </div>
       </div>
     </section>
 
-    <!-- STRIP (from the shop-window lettering) -->
-    <div class="strip" aria-label="Open 7 days a week. Desserts and coffee. Fresh baklava, cakes and pastries.">
-      <div class="strip-track" aria-hidden="true">
-        <span>Open 7 days a week</span><i></i>
-        <span>Desserts &amp; coffee</span><i></i>
-        <span>Fresh baklava, cakes &amp; pastries</span><i></i>
-        <span>Pastries from around the world</span><i></i>
-      </div>
-    </div>
-
-    <!-- MENU -->
-    <section id="menu" class="section">
+    <!-- CUSTOMER FAVOURITES (picked in js/menu-data.js, FEATURED) -->
+    <section class="section featured-wrap">
       <div class="container">
-        <header class="section-head">
-          <p class="eyebrow">The menu</p>
-          <h2>Fresh in the case</h2>
-          <p class="muted">Tap any sweet for details.</p>
-        </header>
-
-        <!-- Tabs are built from js/menu-data.js: one category is shown at a time -->
-        <div class="chips" role="tablist" aria-label="Menu categories"></div>
-
-        <!-- Built from js/menu-data.js. Edit items, prices and stories there. -->
-        <div id="menu-root"></div>
-        <p class="allergy-note">Our sweets come from kitchens that handle nuts, wheat, milk and eggs. Ask us about any allergy.</p>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about" class="section about-wrap">
-      <div class="container about">
-        <div class="about-photos" aria-hidden="true">
-          <img src="images/menu/croissant.jpg" alt="" class="ph ph-1" loading="lazy">
-          <img src="images/menu/cake-slice.jpg" alt="" class="ph ph-2" loading="lazy">
-          <img src="images/menu/baklava.jpg" alt="" class="ph ph-3" loading="lazy">
+        <div class="featured-head">
+          <div>
+            <p class="eyebrow">Customer favourites</p>
+            <h2>Fresh in the case</h2>
+          </div>
+          <a href="menu.html" class="btn btn-ghost">See the full menu <span aria-hidden="true">›</span></a>
         </div>
-        <div class="about-copy">
-          <p class="eyebrow">About Napoli</p>
-          <h2>A neighbourhood spot for something sweet</h2>
-          <p class="lead">We opened Napoli for a simple reason: life's best moments usually come with something sweet. A slice of cake on a birthday, a box of baklava for the neighbours, a coffee and a pastry after a long week.</p>
-          <p class="about-more">We're a small local team on King Street West, and every item in our case is chosen with care, from flaky croissants to pistachio baklava. Our goal is to be the place Cambridge thinks of when it's time to treat someone, yourself included.</p>
-          <p class="signoff">See you at the counter.</p>
-          <ul class="promises">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>Fresh in the case every morning</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M5.5 20v-7h13v7M8 13V9.5h8V13M12 9.5V6.5"/><circle cx="12" cy="5" r="1.2"/></svg>Treats for every occasion</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c0 1.2 1 1.2 1 2.4M12 3.5c0 1.2 1 1.2 1 2.4"/></svg>Coffee and a seat to enjoy it</li>
-          </ul>
-        </div>
+        <div class="menu-grid featured" id="featured"></div>
       </div>
     </section>
 
@@ -180,48 +134,52 @@
       </div>
     </section>
 
-    <!-- VISIT -->
-    <section id="visit" class="section section-tint">
-      <div class="container split">
-        <div>
-          <p class="eyebrow">Visit</p>
-          <h2>Come say hello</h2>
-          <dl class="info">
-            <dt>Address</dt><dd>250A King Street West<br>Cambridge, Ontario N3H 1J2</dd>
-            <dt data-contact-row="phone">Phone</dt><dd data-contact-row="phone"><a href="#" data-contact="phone" data-show-value></a></dd>
-            <dt>Hours</dt><dd><span id="visit-opening"></span><table class="hours" id="hours-table"><tr><th>Mon to Fri</th><td>9 AM to 7 PM</td></tr><tr><th>Saturday</th><td>10 AM to 6 PM</td></tr><tr><th>Sunday</th><td>10 AM to 5 PM</td></tr></table></dd>
-          </dl>
-          <a href="https://www.google.com/maps/search/?api=1&query=250A+King+Street+West+Cambridge+Ontario+N3H+1J2" class="btn" target="_blank" rel="noopener">Get directions</a>
-        </div>
-        <div class="map">
-          <iframe
-            title="Map to Napoli Cake & Baklava"
-            src="https://maps.google.com/maps?q=250A%20King%20Street%20West%2C%20Cambridge%2C%20Ontario%20N3H%201J2&z=15&output=embed"
-            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="brand">
-        <img src="assets/logo-icon.webp" alt="" width="48" height="35" class="brand-icon">
-        <span class="brand-name">Napoli</span>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="./" class="brand">
+          <img src="assets/logo-icon.webp" alt="" width="48" height="35" class="brand-icon">
+          <span class="brand-name">Napoli</span>
+        </a>
+        <p>Cakes, pastries, baklava and coffee in Cambridge, Ontario.</p>
       </div>
-      <nav class="socials" aria-label="Social">
-        <a href="#" data-contact="instagram" target="_blank" rel="noopener">Instagram</a>
-        <a href="#" data-contact="facebook" target="_blank" rel="noopener">Facebook</a>
-        <a href="#" data-contact="tiktok" target="_blank" rel="noopener">TikTok</a>
-        <a href="#" data-contact="googleReviews" target="_blank" rel="noopener">Reviews</a>
-        <a href="https://www.google.com/maps/search/?api=1&query=250A+King+Street+West+Cambridge+Ontario+N3H+1J2" target="_blank" rel="noopener">Google Maps</a>
-      </nav>
-      <p class="muted small">© <span id="year"></span> Napoli Cake &amp; Baklava · 250A King Street West, Cambridge, Ontario</p>
+      <div>
+        <h4 class="footer-title">Visit</h4>
+        <p>250A King Street West<br>Cambridge, ON N3H 1J2</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&query=250A+King+Street+West+Cambridge+Ontario+N3H+1J2" target="_blank" rel="noopener">Get directions</a></p>
+      </div>
+      <div>
+        <h4 class="footer-title">Hours</h4>
+        <div class="hours-list" data-hours-list></div>
+      </div>
+      <div>
+        <h4 class="footer-title">Explore</h4>
+        <ul class="footer-links">
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="visit.html">Visit</a></li>
+          <li><a href="#" data-contact="membershipForm" target="_blank" rel="noopener">Join Members</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-title">Follow</h4>
+        <ul class="footer-links">
+          <li><a href="#" data-contact="instagram" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="#" data-contact="facebook" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="#" data-contact="tiktok" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href="#" data-contact="googleReviews" target="_blank" rel="noopener">Google reviews</a></li>
+          <li><a href="#" data-contact="email" data-show-value></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> Napoli Cake &amp; Baklava. All rights reserved.</p>
     </div>
   </footer>
 
-  <!-- Story sheet (opens when a menu item is tapped) -->
+  <!-- Details panel (opens when a menu item is tapped) -->
   <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
     <div class="sheet-inner">
       <button class="sheet-close" aria-label="Close" data-close>&times;</button>
@@ -241,8 +199,8 @@
     </div>
   </dialog>
 
-  <script src="js/site-config.js?v=21"></script>
-  <script src="js/menu-data.js?v=21"></script>
-  <script src="js/main.js?v=21"></script>
+  <script src="js/site-config.js?v=30"></script>
+  <script src="js/menu-data.js?v=30"></script>
+  <script src="js/main.js?v=30"></script>
 </body>
 </html>
